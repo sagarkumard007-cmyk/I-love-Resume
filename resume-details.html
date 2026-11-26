@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Details | Resume Builder</title>
+  <link rel="stylesheet" href="resume-details.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-symbol"></span><span>I❤️resume<span
+          class="blue"><small>Build your next opportunity</small></span></span></a>
+    <div class="topbar-right"><span class="secure">🔒 Your information stays yours</span><a href="templates.html"
+        class="back-link">← Change template</a></div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="intro">
+      <div class="eyebrow">LET'S BUILD YOUR RESUME</div>
+      <h1>Tell us about <span>yourself.</span></h1>
+      <p>Fill in your details below. You can skip anything that doesn't apply and edit everything later.</p>
+      <div class="selected-template-note">Selected design: <strong id="selectedTemplateName">Professional</strong>
+        <a href="templates.html">Change</a>
+      </div>
+    </div>
+
+    <form id="resumeForm">
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">01</span>
+          <div>
+            <h2>Personal information</h2>
+            <p>How employers can reach you.</p>
+          </div>
+        </div>
+        <div class="fields">
+          <label class="photo-field">Profile photo <input type="file" name="profilePhoto" accept="image/*"><small
+              class="hint">Optional. Clear, professional headshot recommended (max 8 MB).</small></label>
+          <div class="photo-preview-wrap"><img id="photoPreview" class="photo-preview" alt="Profile photo preview"
+              hidden><span id="photoPlaceholder">Photo preview</span></div>
+          <label>First name <input name="firstName" placeholder="e.g. Rahul" autocomplete="given-name" required></label>
+          <label>Last name <input name="lastName" placeholder="e.g. Sharma" autocomplete="family-name" required></label>
+          <label>Email address <input type="email" name="email" placeholder="you@example.com" autocomplete="email"
+              required></label>
+          <label>Phone number <input type="tel" name="phone" placeholder="+91 98765 43210" autocomplete="tel"></label>
+          <label>City <input name="city" placeholder="Varanasi" autocomplete="address-level2"></label>
+          <label>State / Region <input name="state" placeholder="Uttar Pradesh"></label>
+          <label>Country <input name="country" placeholder="India" autocomplete="country-name"></label>
+          <label>Postal code <input name="postalCode" placeholder="221001"></label>
+          <label class="full">Professional title <input name="jobTitle" placeholder="e.g. Frontend Developer"></label>
+          <label>LinkedIn profile <input type="url" name="linkedin"
+              placeholder="https://linkedin.com/in/yourname"></label>
+          <label>Portfolio / Website <input type="url" name="portfolio" placeholder="https://yourportfolio.com"></label>
+          <label class="full">GitHub / Other link <input type="url" name="otherLink"
+              placeholder="https://github.com/yourname"></label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">02</span>
+          <div>
+            <h2>Professional summary</h2>
+            <p>A short introduction that highlights your strengths.</p>
+          </div>
+        </div>
+        <label class="full">Summary <textarea name="summary" rows="4"
+            placeholder="Write a brief overview of your experience, skills, and career goals."></textarea></label>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">03</span>
+          <div>
+            <h2>Work experience</h2>
+            <p>Add your most recent and relevant roles.</p>
+          </div>
+        </div>
+        <div id="experienceList">
+          <div class="repeat-card experience-card">
+            <div class="fields">
+              <label>Job title <input name="jobTitle[]" placeholder="Frontend Developer"></label>
+              <label>Employer <input name="employer[]" placeholder="Company name"></label>
+              <label>Location <input name="experienceLocation[]" placeholder="City, Country"></label>
+              <label>Employment type
+                <select name="employmentType[]">
+                  <option value="">Select type</option>
+                  <option>Full-time</option>
+                  <option>Part-time</option>
+                  <option>Contract</option>
+                  <option>Internship</option>
+                  <option>Freelance</option>
+                </select>
+              </label>
+              <label>Start date <input type="month" name="experienceStart[]"></label>
+              <label>End date <input type="month" name="experienceEnd[]"></label>
+              <label class="check-label full"><input type="checkbox" name="currentJob[]"> I currently work here</label>
+              <label class="full">Description <textarea name="experienceDescription[]" rows="3"
+                  placeholder="Describe your responsibilities, achievements, and impact."></textarea></label>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="add-button" data-add="experience">＋ Add another experience</button>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">04</span>
+          <div>
+            <h2>Education</h2>
+            <p>Include degrees, courses, and relevant education.</p>
+          </div>
+        </div>
+        <div id="educationList">
+          <div class="repeat-card education-card">
+            <div class="fields">
+              <label>Degree / Qualification <input name="degree[]" placeholder="B.Tech, B.Sc, Diploma..."></label>
+              <label>School / University <input name="school[]" placeholder="Institution name"></label>
+              <label>Field of study <input name="studyField[]" placeholder="Computer Science"></label>
+              <label>Location <input name="educationLocation[]" placeholder="City, Country"></label>
+              <label>Start year <input type="number" name="educationStart[]" min="1950" max="2100"
+                  placeholder="2022"></label>
+              <label>Graduation year <input type="number" name="educationEnd[]" min="1950" max="2100"
+                  placeholder="2026"></label>
+              <label class="full">Additional details <textarea name="educationDescription[]" rows="2"
+                  placeholder="Grade, honors, relevant coursework (optional)"></textarea></label>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="add-button" data-add="education">＋ Add another education</button>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">05</span>
+          <div>
+            <h2>Skills</h2>
+            <p>List the skills relevant to the role you want.</p>
+          </div>
+        </div>
+        <label class="full">Skills <textarea name="skills" rows="3"
+            placeholder="JavaScript, HTML, CSS, React, communication, teamwork..."></textarea><small
+            class="hint">Separate skills with commas.</small></label>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">06</span>
+          <div>
+            <h2>Projects</h2>
+            <p>Showcase personal, academic, or professional projects.</p>
+          </div>
+        </div>
+        <div id="projectList">
+          <div class="repeat-card project-card">
+            <div class="fields">
+              <label>Project name <input name="projectName[]" placeholder="Resume Builder"></label>
+              <label>Project link <input type="url" name="projectLink[]" placeholder="https://..."></label>
+              <label class="full">Description & technologies <textarea name="projectDescription[]" rows="3"
+                  placeholder="What did you build? Which tools did you use? What was the result?"></textarea></label>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="add-button" data-add="project">＋ Add another project</button>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">07</span>
+          <div>
+            <h2>Certifications & courses</h2>
+            <p>Add certificates, training, or workshops.</p>
+          </div>
+        </div>
+        <div id="certificationList">
+          <div class="repeat-card certification-card">
+            <div class="fields">
+              <label>Certificate / Course name <input name="certName[]" placeholder="JavaScript Certification"></label>
+              <label>Issuing organization <input name="certIssuer[]" placeholder="Organization"></label>
+              <label>Issue date <input type="month" name="certDate[]"></label>
+              <label>Credential link <input type="url" name="certLink[]" placeholder="https://..."></label>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="add-button" data-add="certification">＋ Add another certification</button>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">08</span>
+          <div>
+            <h2>Languages & interests</h2>
+            <p>Add relevant languages and interests that support your profile.</p>
+          </div>
+        </div>
+        <div class="fields">
+          <label>Languages <textarea name="languages" rows="2"
+              placeholder="Hindi (Native), English (Professional)"></textarea></label>
+          <label>Interests <textarea name="interests" rows="2"
+              placeholder="Open-source projects, mentoring, public speaking"></textarea></label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span class="section-icon">09</span>
+          <div>
+            <h2>Awards & volunteering</h2>
+            <p>Highlight recognition and community contributions.</p>
+          </div>
+        </div>
+        <label class="full">Awards & achievements <textarea name="awards" rows="3"
+            placeholder="Award or achievement — organization, year"></textarea></label>
+        <div id="volunteerList">
+          <div class="repeat-card volunteer-card">
+            <div class="fields">
+              <label>Role <input name="volunteerRole[]" placeholder="Volunteer mentor"></label>
+              <label>Organization <input name="volunteerOrganization[]" placeholder="Organization name"></label>
+              <label>Start date <input type="month" name="volunteerStart[]"></label>
+              <label>End date <input type="month" name="volunteerEnd[]"></label>
+              <label class="full">Contribution <textarea name="volunteerDescription[]" rows="2"
+                  placeholder="What did you contribute or achieve?"></textarea></label>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="add-button" data-add="volunteer">＋ Add volunteering</button>
+      </section>
+
+      
+      <div class="form-actions">
+        <p id="formStatus" role="status">Review your information before continuing. You can update it later.</p>
+        <button type="submit" class="submit-button">Generate Resume<span>→</span></button>
+      </div>
+    </form>
+  </main>
+  <script src="buildResume.js"></script>
+</body>
+
+</html>
